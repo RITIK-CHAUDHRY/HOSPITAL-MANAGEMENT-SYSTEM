@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 fw-bold text-center">Update Profile</h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-medium">Username</label>
+                        <input type="text" class="form-control" id="username" name="username"
+                            value="{{ current_user.username }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-medium">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email"
+                            value="{{ current_user.email }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="contact_info" class="form-label fw-medium">Contact Information</label>
+                        <input type="text" class="form-control" id="contact_info" name="contact_info"
+                            value="{{ current_user.patient_profile.contact_info or '' }}"
+                            placeholder="Phone number, address, etc.">
+                    </div>
+                    <div class="mb-4">
+                        <label for="password" class="form-label fw-medium">New Password <small
+                                class="text-muted fw-normal">(Leave blank to keep current)</small></label>
+                        <input type="password" class="form-control" id="password" name="password">
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary rounded-pill py-2">Update Profile</button>
+                        <a href="{{ url_for('patient.dashboard') }}"
+                            class="btn btn-outline-secondary rounded-pill py-2">Back to Dashboard</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

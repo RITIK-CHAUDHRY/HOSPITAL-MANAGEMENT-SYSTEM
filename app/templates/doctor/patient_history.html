@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold text-secondary mb-0">Patient History</h2>
+        <p class="text-muted">Medical records for <span class="fw-bold text-dark">{{ patient.user.username }}</span></p>
+    </div>
+    <a href="{{ url_for('doctor.dashboard') }}" class="btn btn-outline-secondary rounded-pill">
+        <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Date</th>
+                        <th>Doctor</th>
+                        <th>Diagnosis</th>
+                        <th>Prescription</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in history %}
+                    <tr>
+                        <td class="ps-4 text-nowrap">{{ appointment.date }}</td>
+                        <td>Dr. {{ appointment.doctor.user.username }}</td>
+                        <td>
+                            {% if appointment.treatment %}
+                            <span class="fw-medium text-dark">{{ appointment.treatment.diagnosis }}</span>
+                            {% else %}
+                            <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if appointment.treatment %}
+                            {{ appointment.treatment.prescription }}
+                            {% else %}
+                            <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if appointment.treatment %}
+                            <small class="text-muted">{{ appointment.treatment.notes }}</small>
+                            {% else %}
+                            <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center py-5 text-muted">
+                            <i class="fas fa-file-medical-alt fa-3x mb-3 d-block text-light"></i>
+                            No medical history found for this patient.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

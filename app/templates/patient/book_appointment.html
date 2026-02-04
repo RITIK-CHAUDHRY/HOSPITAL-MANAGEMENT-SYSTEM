@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 fw-bold text-center">Book Appointment</h5>
+            </div>
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <div class="avatar bg-light-primary text-primary rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center"
+                        style="width: 60px; height: 60px; font-size: 1.5rem;">
+                        <i class="fas fa-user-md"></i>
+                    </div>
+                    <h6 class="text-muted">Dr. {{ doctor.user.username }}</h6>
+                    <span class="badge bg-light text-dark border">{{ doctor.specialization }}</span>
+                </div>
+
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="date" class="form-label fw-medium">Select Date</label>
+                        <input type="date" class="form-control" id="date" name="date" min="{{ today }}" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="time" class="form-label fw-medium">Select Time</label>
+                        <div class="form-text mb-2 text-primary"><i class="fas fa-clock me-1"></i>Available: {{
+                            doctor.availability or 'Not specified' }}</div>
+                        <input type="time" class="form-control" id="time" name="time" required>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary rounded-pill py-2">Confirm Booking</button>
+                        <a href="{{ url_for('patient.dashboard') }}"
+                            class="btn btn-outline-secondary rounded-pill py-2">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

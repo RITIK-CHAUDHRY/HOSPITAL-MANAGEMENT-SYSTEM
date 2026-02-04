@@ -1,0 +1,176 @@
+openapi: 3.0.0
+info:
+  title: Hospital Management System API
+  description: API documentation for the Hospital Management System (HMS) application.
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:5000
+    description: Local Development Server
+
+paths:
+  /auth/login:
+    post:
+      summary: User Login
+      description: Authenticates a user (Admin, Doctor, or Patient) and starts a session.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+              required:
+                - username
+                - password
+      responses:
+        '200':
+          description: Login successful, redirects to dashboard.
+        '401':
+          description: Invalid credentials.
+
+  /auth/register:
+    post:
+      summary: Patient Registration
+      description: Registers a new patient account.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+                confirm_password:
+                  type: string
+              required:
+                - username
+                - email
+                - password
+      responses:
+        '200':
+          description: Registration successful, redirects to login.
+        '400':
+          description: Username already exists or passwords do not match.
+
+  /patient/book/{doctor_id}:
+    post:
+      summary: Book Appointment
+      description: Books an appointment with a specific doctor.
+      parameters:
+        - in: path
+          name: doctor_id
+          schema:
+            type: integer
+          required: true
+          description: ID of the doctor to book with.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                date:
+                  type: string
+                  format: date
+                  example: "2023-12-25"
+                time:
+                  type: string
+                  format: time
+                  example: "14:30"
+              required:
+                - date
+                - time
+      responses:
+        '200':
+          description: Appointment booked successfully.
+        '400':
+          description: Slot unavailable or invalid time.
+
+  /doctor/manage_schedule:
+    post:
+      summary: Manage Doctor Schedule
+      description: Updates the doctor's weekly availability.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                available_0:
+                  type: string
+                  description: "Monday availability (on/off)"
+                start_time_0:
+                  type: string
+                  format: time
+                end_time_0:
+                  type: string
+                  format: time
+                # ... (repeated for days 0-6)
+      responses:
+        '200':
+          description: Schedule updated successfully.
+
+  /doctor/complete_appointment/{id}:
+    post:
+      summary: Complete Appointment
+      description: Marks an appointment as completed and saves treatment details.
+      parameters:
+        - in: path
+          name: id
+          schema:
+            type: integer
+          required: true
+          description: ID of the appointment.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                diagnosis:
+                  type: string
+                prescription:
+                  type: string
+                notes:
+                  type: string
+              required:
+                - diagnosis
+                - prescription
+      responses:
+        '200':
+          description: Appointment completed and history updated.
+
+  /admin/add_doctor:
+    post:
+      summary: Add Doctor
+      description: Admin creates a new doctor profile.
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              properties:
+                username:
+                  type: string
+                email:
+                  type: string
+                password:
+                  type: string
+                specialization:
+                  type: string
+      responses:
+        '200':
+          description: Doctor added successfully.

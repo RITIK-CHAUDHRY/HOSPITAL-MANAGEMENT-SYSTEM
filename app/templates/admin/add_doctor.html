@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 fw-bold text-center">Add New Doctor</h5>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-medium">Username</label>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-medium">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label fw-medium">Password</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="specialization" class="form-label fw-medium">Specialization</label>
+                        <input type="text" class="form-control" id="specialization" name="specialization"
+                            placeholder="e.g. Cardiology" required>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-medium">Availability (Time Slot)</label>
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <label for="start_time" class="form-label small text-muted">Start Time</label>
+                                <input type="time" class="form-control" id="start_time" name="start_time" required>
+                            </div>
+                            <div class="col-6">
+                                <label for="end_time" class="form-label small text-muted">End Time</label>
+                                <input type="time" class="form-control" id="end_time" name="end_time" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary rounded-pill py-2">Add Doctor</button>
+                        <a href="{{ url_for('admin.doctors') }}"
+                            class="btn btn-outline-secondary rounded-pill py-2">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

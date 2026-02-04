@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold text-secondary">Manage Patients</h2>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form method="GET" action="{{ url_for('admin.patients') }}" class="d-flex gap-2">
+            <input type="text" name="query" class="form-control rounded-pill" placeholder="Search by name or email..."
+                value="{{ request.args.get('query', '') }}">
+            <button type="submit" class="btn btn-outline-primary rounded-pill px-4"><i
+                    class="fas fa-search"></i></button>
+            {% if request.args.get('query') %}
+            <a href="{{ url_for('admin.patients') }}" class="btn btn-outline-secondary rounded-pill px-3"
+                title="Clear Search"><i class="fas fa-times"></i></a>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4">Name</th>
+                        <th>Email</th>
+                        <th>Contact Info</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in patients %}
+                    <tr>
+                        <td class="ps-4 fw-medium">
+                            <div class="d-flex align-items-center">
+                                <div class="avatar bg-light-success text-success rounded-circle me-3 d-flex align-items-center justify-content-center"
+                                    style="width: 40px; height: 40px;">
+                                    <i class="fas fa-user"></i>
+                                </div>
+                                <a href="#" class="text-decoration-none text-dark" data-bs-toggle="modal"
+                                    data-bs-target="#patientModal{{ patient.id }}">
+                                    {{ patient.user.username }}
+                                </a>
+                            </div>
+                        </td>
+                        <td>{{ patient.user.email }}</td>
+                        <td>{{ patient.contact_info or '-' }}</td>
+                        <td>
+                            <div class="d-flex gap-2">
+                                <a href="{{ url_for('admin.edit_patient', id=patient.id) }}"
+                                    class="btn btn-sm btn-outline-primary">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <a href="{{ url_for('admin.delete_patient', id=patient.id) }}"
+                                    class="btn btn-sm btn-outline-danger"
+                                    onclick="return confirm('Are you sure you want to delete this patient? This action cannot be undone.');">
+                                    <i class="fas fa-trash"></i> Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center py-5 text-muted">No patients found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modals placed outside the table-responsive container -->
+{% for patient in patients %}
+<div class="modal fade" id="patientModal{{ patient.id }}" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Patient Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-muted text-uppercase small">Personal Info</h6>
+                        <p class="mb-1"><strong>Name:</strong> {{ patient.user.username }}</p>
+                        <p class="mb-1"><strong>Email:</strong> {{ patient.user.email }}</p>
+                        <p class="mb-1"><strong>ID:</strong> #{{ patient.id }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6 class="fw-bold text-muted text-uppercase small">Contact Info</h6>
+                        <p class="mb-1"><strong>Contact:</strong> {{ patient.contact_info or 'Not provided' }}</p>
+                    </div>
+                </div>
+
+                <h6 class="fw-bold text-muted text-uppercase small mb-3">Appointment History</h6>
+                <div class="table-responsive">
+                    <table class="table table-sm table-bordered">
+                        <thead class="bg-light">
+                            <tr>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Doctor</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for appointment in patient.appointments %}
+                            <tr>
+                                <td>{{ appointment.date }}</td>
+                                <td>{{ appointment.time }}</td>
+                                <td>Dr. {{ appointment.doctor.user.username }}</td>
+                                <td>
+                                    <span
+                                        class="badge bg-{{ 'success' if appointment.status == 'Completed' else 'warning' }}">
+                                        {{ appointment.status }}
+                                    </span>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">No appointment history.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}

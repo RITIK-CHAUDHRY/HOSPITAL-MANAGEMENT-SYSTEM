@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <h4 class="mb-0 fw-bold text-secondary">Edit Patient Details</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-bold text-muted text-uppercase small">Full
+                            Name</label>
+                        <input type="text" class="form-control" id="username" name="username"
+                            value="{{ patient.user.username }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-bold text-muted text-uppercase small">Email
+                            Address</label>
+                        <input type="email" class="form-control" id="email" name="email"
+                            value="{{ patient.user.email }}" required>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="contact_info" class="form-label fw-bold text-muted text-uppercase small">Contact
+                            Information</label>
+                        <textarea class="form-control" id="contact_info" name="contact_info"
+                            rows="3">{{ patient.contact_info }}</textarea>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary rounded-pill py-2">Update Patient</button>
+                        <a href="{{ url_for('admin.patients') }}"
+                            class="btn btn-outline-secondary rounded-pill py-2">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
